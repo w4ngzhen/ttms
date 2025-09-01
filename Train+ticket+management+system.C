@@ -53,7 +53,7 @@ void InitializeSchedule()
 	FILE *fp;
 	TI tr[500]={{1001,{2015,3,9,14,00},"nanjing","beijing",8.5,800,500},{1002,{2015,3,11,23,00},"nanjing","shanghai",2,800,0},
 	{1003,{2015,3,25,16,00},"chengdu","nanjing",15,800,30},{1004,{2015,3,25,23,00},"nanjing","hainan",15,800,120}};
-	fp=fopen("d:\\TTMSfile\\schedule.dat","wb");
+	fp=fopen("schedule.dat","wb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -127,7 +127,7 @@ int GettheTrain()
 	FILE *fp;
 	int i,j=0,p;
 	TI tr[500];
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -153,7 +153,7 @@ void TrainTimeSave()
 	char strchange[20];
 	FILE *fp,*fpt;
 	TI tr[500];
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -217,7 +217,7 @@ void TrainTimeSave()
 			}
 		}
 	}
-	fpt=fopen("d:\\TTMSfile\\schedule.dat","wb");
+	fpt=fopen("schedule.dat","wb");
 	if(fpt==0)
 	{
 		printf("file error!\n");
@@ -233,7 +233,7 @@ void OutputTrainTime()
 	FILE *fp;
 	TI tr[500];
 	TrainTimeSave();
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -362,7 +362,7 @@ void FindMenu()
 		int i,K=0;
 		FILE *fp;
 		TI tr;
-		fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+		fp=fopen("schedule.dat","rb");
 		if(fp==0)
 		{
 			printf("file error!\n");
@@ -407,7 +407,7 @@ void FindMenu()
 		FILE *fp;
 		TI tr;
 		int i,K=0;
-		fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+		fp=fopen("schedule.dat","rb");
 		if(fp==0)
 		{
 			printf("file error!\n");
@@ -452,7 +452,7 @@ void FindMenu()
 		int i,K=0;
 		FILE *fp;
 		TI tr;
-		fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+		fp=fopen("schedule.dat","rb");
 		if(fp==0)
 		{
 			printf("file error!\n");
@@ -496,7 +496,7 @@ void BuytheTicket()
 	FILE *fp,*fp0;
 	int x,n;
 	TI tr[500];
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -518,7 +518,7 @@ void BuytheTicket()
 			{
 				tr[x-1].remainnumber-=1;
 				printf("购买成功!\n");
-				fp0=fopen("d:\\TTMSfile\\schedule.dat","wb");
+				fp0=fopen("schedule.dat","wb");
 				if(fp0==0)
 				{
 					printf("file error!\n");
@@ -558,7 +558,7 @@ void RetheTicket()
 	FILE *fp,*fp0;
 	int x,n;
 	TI tr[500];
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -580,7 +580,7 @@ void RetheTicket()
 			{
 				tr[x-1].remainnumber+=1;
 				printf("退票成功!\n");
-				fp0=fopen("d:\\TTMSfile\\schedule.dat","wb");
+				fp0=fopen("schedule.dat","wb");
 				if(fp0==0)
 				{
 					printf("file error!\n");
@@ -636,7 +636,7 @@ void TrainInput(int zushu)
 	char des[20];
 	FILE *fp,*fp0;
 	TI tr[500];
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -666,7 +666,7 @@ void TrainInput(int zushu)
 		tr[i].fixednumber=f;
 		tr[i].remainnumber=f;
 	}
-	fp0=fopen("d:\\TTMSfile\\schedule.dat","wb");
+	fp0=fopen("schedule.dat","wb");
 	if(fp0==0)
 	{
 		printf("file error!\n");
@@ -685,7 +685,7 @@ void TrainDelete(int zushu)
 	char des[20];
 	FILE *fp;
 	TI tr[500];
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -714,7 +714,7 @@ void TrainDelete(int zushu)
 					tr[j].fixednumber=tr[j+1].fixednumber;
 					tr[j].remainnumber=tr[j+1].remainnumber;
 					fwrite(tr,sizeof(tr),1,fp);
-					fp=fopen("d:\\TTMSfile\\schedule.dat","wb");
+					fp=fopen("schedule.dat","wb");
 					if(fp==0)
 					{
 						printf("file error!\n");
@@ -737,7 +737,7 @@ void TrainChange(int D)
 	char ds[20];
 	FILE *fp,*fp0;
 	TI tr[500];
-	fp=fopen("d:\\TTMSfile\\schedule.dat","rb");
+	fp=fopen("schedule.dat","rb");
 	if(fp==0)
 	{
 		printf("file error!\n");
@@ -757,7 +757,7 @@ void TrainChange(int D)
 			tr[D-1].elapsedtime=k;
 			tr[D-1].fixednumber=j;
 			tr[D-1].remainnumber=j;
-	fp0=fopen("d:\\TTMSfile\\schedule.dat","wb");
+	fp0=fopen("schedule.dat","wb");
 	if(fp0==0)
 	{
 		printf("file error!\n");
